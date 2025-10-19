@@ -1,0 +1,143 @@
+/* === Fondo principal === */
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("../../assets/fondoA.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  position: relative;
+}
+
+/* Capa oscura para contraste */
+.login-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+
+/* === Caja principal === */
+.login-box {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 45px 55px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+}
+
+/* === Logo circular (siempre iluminado) === */
+.logo-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 40px;
+  border: 2px solid #288d9c;
+  box-shadow: 0 0 12px #288d9c99;
+  transition: all 0.3s;
+}
+
+.logo-img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+/* === Inputs === */
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 40px 12px 40px;
+  border: 1.5px solid transparent;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.input-group input:focus {
+  border-color: #288d9c;
+  box-shadow: 0 0 8px #288d9c88;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.input-group .input-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #ccc;
+}
+
+/* === Botón principal === */
+.btn-login {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 30px;
+  background-color: #288d9c !important; /* color sólido fijo */
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 10px rgba(40, 141, 156, 0.4);
+}
+
+.btn-login:hover {
+  background-color: #1f6e78 !important; /* un poco más oscuro */
+  box-shadow: 0 4px 12px rgba(31, 110, 120, 0.6);
+  transform: scale(1.02);
+}
+
+/* === Enlace de recuperación === */
+.forgot-link {
+  display: block;
+  margin-top: 25px;
+  color: #ccc;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.forgot-link:hover {
+  color: #fff;
+}
+
+/* === Responsive === */
+@media (max-width: 500px) {
+  .login-box {
+    width: 90%;
+    padding: 35px 25px;
+  }
+
+  .logo-circle {
+    width: 70px;
+    height: 70px;
+  }
+
+  .logo-img {
+    width: 45px;
+    height: 45px;
+  }
+}
